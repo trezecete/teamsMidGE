@@ -1,0 +1,28 @@
+{
+  "name": "teams-bot",
+  "version": "1.0.1",
+  "description": "Plug and play connector from Microsoft Teams Bot Framework to a GE HTTP backend.",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "test:ge": "npm run build && node dist/testGe.js",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "check": "npm run test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "botbuilder": "^4.23.3",
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.9.0",
+    "typescript": "^5.6.3"
+  }
+}

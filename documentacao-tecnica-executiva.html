@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentação Técnica e Executiva - Teams Bot CTC</title>
+  <style>
+    :root {
+      --bg: #f5efe8;
+      --paper: #fffdf9;
+      --ink: #1f2937;
+      --muted: #5b6470;
+      --line: #ddd6ce;
+      --brand: #0b6b5d;
+      --brand-soft: #edf7f4;
+      --accent: #b45309;
+      --soft: #faf6f1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(11, 107, 93, 0.10), transparent 22%),
+        radial-gradient(circle at top right, rgba(180, 83, 9, 0.08), transparent 18%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 24px auto 40px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(31, 41, 55, 0.10);
+    }
+
+    .hero {
+      padding: 44px 52px 36px;
+      background:
+        linear-gradient(135deg, rgba(11, 107, 93, 0.10), transparent 45%),
+        linear-gradient(155deg, rgba(180, 83, 9, 0.08), transparent 50%),
+        #fffaf4;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 8px;
+      margin-top: 28px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand) 0%, #178976 64%, var(--accent) 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      font-size: 22px;
+      font-weight: 600;
+      color: #344054;
+    }
+
+    .hero-text {
+      max-width: 820px;
+      margin: 20px 0 0;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .hero-card {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-card span {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-card strong {
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .content {
+      padding: 34px 52px 56px;
+    }
+
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 29px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #111827;
+      scroll-margin-top: 18px;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 22px;
+      line-height: 1.18;
+      color: #111827;
+      scroll-margin-top: 18px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 16px 20px;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .intro-box,
+    .note-box {
+      margin: 18px 0 24px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fcfbf8;
+    }
+
+    .intro-box {
+      border-left: 6px solid var(--brand);
+      background: #f4faf8;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 10px;
+    }
+
+    .card {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--brand);
+    }
+
+    .card p,
+    .card ul {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    th {
+      background: #f2f6f4;
+      color: #334155;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 22px;
+    }
+
+    .step {
+      position: relative;
+      padding: 18px 16px;
+      min-height: 112px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbfa 100%);
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 8px 18px rgba(11, 107, 93, 0.22);
+    }
+
+    code,
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: #f6f1ea;
+      color: #7c2d12;
+      font-size: 14px;
+    }
+
+    pre {
+      margin: 14px 0 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .content {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .hero-grid,
+      .grid-2,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .step:not(:last-child)::after {
+        right: 50%;
+        top: auto;
+        bottom: -12px;
+        transform: translateX(50%) rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="hero">
+      <p class="eyebrow">Documentação do Projeto</p>
+      <h1>Documentação Técnica e Executiva</h1>
+      <p class="subtitle">Teams Bot CTC</p>
+      <p class="hero-text">
+        Documento consolidado em HTML contínuo, sem divisão fixa por páginas, estruturado com títulos reais para que
+        o índice do Google Docs possa ser gerado corretamente depois da importação, inclusive com os subitens como
+        <code>7.4. Configuração por Variáveis de Ambiente</code>.
+      </p>
+
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span>Base analisada</span>
+          <strong>Repositório local e PDF de referência</strong>
+        </div>
+        <div class="hero-card">
+          <span>Data</span>
+          <strong>15-04-2026</strong>
+        </div>
+        <div class="hero-card">
+          <span>Versão</span>
+          <strong>03</strong>
+        </div>
+        <div class="hero-card">
+          <span>Formato</span>
+          <strong>HTML contínuo para edição posterior no Google Docs</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="intro-box">
+        <p>
+          Esta versão remove a paginação artificial em A4 e a divisão por folhas. O conteúdo agora está em fluxo contínuo,
+          com hierarquia de headings em HTML, para que o Google Docs consiga montar o índice automaticamente quando você colar ou importar o arquivo.
+        </p>
+      </div>
+
+      <h2>Introdução</h2>
+      <p>
+        O projeto Teams Bot CTC foi desenvolvido com o objetivo de disponibilizar um agente conversacional dentro do
+        Microsoft Teams, atuando como camada de integração entre o ecossistema Microsoft e uma API externa responsável
+        pelo processamento das mensagens. A solução recebe activities do canal Teams por meio do Bot Framework, extrai
+        o texto enviado pelo usuário, repassa o conteúdo ao backend configurado e retorna a resposta produzida pelo agente.
+      </p>
+      <p>
+        Na implementação analisada para esta documentação, o componente central da solução é um serviço Node.js em
+        TypeScript, baseado em <code>Express</code> e <code>botbuilder</code>. A aplicação expõe o endpoint
+        <code>/api/messages</code> para recebimento das activities do Bot Framework, controla autenticação com
+        credenciais do aplicativo Microsoft e mantém telemetria básica de requisições, atividades e falhas.
+      </p>
+      <p>
+        A solução foi concebida de forma simples e desacoplada: a experiência conversacional fica no bot, enquanto a
+        lógica inteligente de resposta permanece externalizada em uma API HTTP configurável via <code>GE_API_URL</code>.
+        Esse desenho reduz acoplamento entre canal e backend, mas torna a estabilidade do serviço externo um fator crítico.
+      </p>
+
+      <div class="grid-2">
+        <article class="card">
+          <h4>Objetivo Executivo</h4>
+          <p>
+            Habilitar um canal conversacional corporativo no Microsoft Teams sem concentrar no próprio bot a lógica de negócio do agente.
+          </p>
+        </article>
+        <article class="card">
+          <h4>Resultado Esperado</h4>
+          <p>
+            O usuário envia uma mensagem no Teams e recebe, na mesma conversa, uma resposta retornada por um backend externo de agente.
+          </p>
+        </article>
+      </div>
+
+      <h2>1. Setup Local</h2>
+      <p>
+        Para execução local do projeto, recomenda-se ambiente Node.js compatível com TypeScript moderno, suporte a ESM
+        e dependências instaladas a partir do <code>package.json</code> do repositório.
+      </p>
+      <ul>
+        <li>Instalar Node.js e npm em versão compatível com o ecossistema atual do projeto.</li>
+        <li>Executar <code>npm install</code> na raiz do repositório.</li>
+        <li>Compilar o projeto com <code>npm run build</code>.</li>
+        <li>Configurar as variáveis de ambiente do Bot Framework e a <code>GE_API_URL</code>.</li>
+        <li>Executar a aplicação com <code>node dist/index.js</code>.</li>
+      </ul>
+
+      <pre>npm install
+npm run build
+
+$env:GE_API_URL="https://ge.exemplo/api/messages"
+$env:GE_AUTH_TOKEN="..."
+$env:GE_AUTH_HEADER="Authorization"
+$env:GE_AUTH_SCHEME="Bearer"
+$env:GE_TIMEOUT_MS="30000"
+$env:MICROSOFT_APP_ID="..."
+$env:MICROSOFT_APP_PASSWORD="..."
+$env:MICROSOFT_APP_TENANT_ID="..."
+$env:MICROSOFT_APP_TYPE="SingleTenant"
+$env:PORT="8080"
+
+node dist/index.js</pre>
+
+      <p>
+        O endpoint inicial de validação do serviço é <code>GET /</code>, que retorna um JSON de status quando a
+        aplicação sobe corretamente. Para integração real, o serviço precisa estar acessível em HTTPS para o ecossistema Microsoft.
+      </p>
+
+      <h2>2. Escopo Técnico</h2>
+      <p>
+        A solução implementa um bot HTTP orientado a eventos do Microsoft Teams. O fluxo técnico está concentrado em
+        quatro responsabilidades principais: recebimento da activity, autenticação via Bot Framework, encaminhamento da
+        mensagem ao agente externo e retorno da resposta ao usuário final.
+      </p>
+      <ul>
+        <li>Recebimento das mensagens do Teams em <code>POST /api/messages</code>.</li>
+        <li>Identificação de <code>text</code>, <code>from.id</code> e <code>conversation.id</code>.</li>
+        <li>Consulta síncrona a uma API externa com payload JSON.</li>
+        <li>Resposta ao usuário com indicador de digitação e mensagens de falha padronizadas.</li>
+      </ul>
+
+      <h3>2.1. Endpoint de Disponibilidade</h3>
+      <p>
+        A aplicação expõe um endpoint simples de disponibilidade em <code>GET /</code>. O retorno identificado no código
+        é <code>HTTP 200</code> com corpo JSON, o que confirma apenas que o processo HTTP está ativo e que a configuração básica foi carregada.
+      </p>
+      <pre>GET /
+
+HTTP/1.1 200 OK
+{
+  "status": "ok",
+  "bot": "Teams GE Connector",
+  "geConfigured": true
+}</pre>
+
+      <h3>2.2. Endpoint de Mensagens do Bot Framework</h3>
+      <p>
+        O endpoint principal de entrada é <code>POST /api/messages</code>. Ele recebe o corpo da activity, registra
+        metadados básicos da requisição, executa o parsing JSON com limite de <code>2mb</code> e delega o processamento
+        ao <code>CloudAdapter</code>, responsável pela autenticação e pelo ciclo do Bot Framework.
+      </p>
+      <p>
+        Também existe o endpoint <code>OPTIONS /api/messages</code>, retornando <code>HTTP 200</code>, útil para cenários
+        de preflight ou validações básicas de integração.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Método</th>
+            <th>Rota</th>
+            <th>Responsabilidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>GET</code></td>
+            <td><code>/</code></td>
+            <td>Verificação simples de disponibilidade do processo.</td>
+          </tr>
+          <tr>
+            <td><code>OPTIONS</code></td>
+            <td><code>/api/messages</code></td>
+            <td>Resposta vazia para negociação HTTP básica.</td>
+          </tr>
+          <tr>
+            <td><code>POST</code></td>
+            <td><code>/api/messages</code></td>
+            <td>Entrada oficial das activities do Microsoft Bot Framework.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2.3. Pipeline Conversacional</h3>
+      <p>
+        O pipeline funcional do bot começa na recepção da activity e termina com a resposta enviada ao Teams. O texto é
+        normalizado com <code>trim()</code>, e os identificadores de usuário e sessão são derivados diretamente dos campos
+        <code>from.id</code> e <code>conversation.id</code> da activity.
+      </p>
+      <ul>
+        <li>Se o usuário não enviar texto, o bot responde pedindo uma mensagem válida.</li>
+        <li>Se houver texto, a aplicação inicia um loop de typing com intervalo de 2 segundos.</li>
+        <li>O bot consulta a API externa via <code>POST</code> com corpo JSON.</li>
+        <li>O campo <code>answer</code>, <code>message</code> ou <code>text</code> retornado é enviado ao usuário.</li>
+        <li>Ao final, o loop de typing é encerrado.</li>
+      </ul>
+
+      <h3>2.4. Tratamento de Erros e Experiência do Usuário</h3>
+      <p>
+        A solução possui proteção em três níveis: <code>adapter.onTurnError</code> para falhas do framework,
+        <code>try/catch</code> no endpoint HTTP principal e middleware final do Express para erros não tratados.
+      </p>
+      <ul>
+        <li>Erro geral do turno: o usuário recebe mensagem padrão informando falha no bot.</li>
+        <li>Erro ao consultar a API externa: o usuário recebe mensagem específica de falha ao falar com o agente.</li>
+        <li>Entrada sem texto: o usuário recebe orientação para enviar uma nova mensagem.</li>
+      </ul>
+
+      <h2>3. Provisionamento</h2>
+      <p>
+        O repositório contém o núcleo da aplicação, mas não traz artefatos explícitos de infraestrutura como código,
+        manifesto do Teams, pipeline de CI/CD ou definição formal de hospedagem. Ainda assim, o arquivo
+        <code>.deployment</code> com <code>SCM_DO_BUILD_DURING_DEPLOYMENT=true</code> indica que a publicação prevista
+        considera build durante o processo de deploy.
+      </p>
+      <p>
+        Em termos operacionais, a solução demanda um runtime Node.js com acesso HTTPS público, além das credenciais
+        Microsoft necessárias para autenticar o bot diante do Bot Framework.
+      </p>
+
+      <div class="note-box">
+        <p>
+          O repositório agora inclui <code>.env.example</code>, <code>README.md</code> e <code>teams/manifest.template.json</code>
+          para facilitar replicação por cliente. IaC e workflow formal de build ainda devem ser tratados como próximos passos.
+        </p>
+      </div>
+
+      <h2>4. Ecossistema Microsoft e Dependências</h2>
+      <p>
+        A solução é composta por um conjunto pequeno de dependências, mas cada uma delas é estrutural para o fluxo do bot.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Função na solução</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Microsoft Teams</td>
+            <td>Canal de interação do usuário final.</td>
+          </tr>
+          <tr>
+            <td>Microsoft Bot Framework</td>
+            <td>Entrega das activities e autenticação do aplicativo.</td>
+          </tr>
+          <tr>
+            <td><code>botbuilder</code></td>
+            <td>Implementação do adapter, handler de atividades e integração com o ciclo do bot.</td>
+          </tr>
+          <tr>
+            <td><code>Express</code></td>
+            <td>Exposição do serviço HTTP e middleware de processamento.</td>
+          </tr>
+          <tr>
+            <td><code>node-fetch</code></td>
+            <td>Cliente HTTP para consumo da API do agente externo.</td>
+          </tr>
+          <tr>
+            <td>API externa do agente</td>
+            <td>Backend responsável por gerar o conteúdo da resposta devolvida ao usuário.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>5. Diagrama de Arquitetura</h2>
+      <p>A arquitetura observada segue o fluxo abaixo.</p>
+
+      <div class="flow">
+        <div class="step">Usuário envia mensagem no Microsoft Teams</div>
+        <div class="step">Bot Framework entrega a activity em <code>/api/messages</code></div>
+        <div class="step">Serviço Node.js autentica, processa e chama o agente externo</div>
+        <div class="step">Resposta <code>answer</code>, <code>message</code> ou <code>text</code> retorna ao usuário no Teams</div>
+      </div>
+
+      <p>
+        O identificador do usuário é extraído de <code>context.activity.from.id</code>, e o identificador de sessão é
+        derivado de <code>context.activity.conversation.id</code>. Esses valores são repassados ao backend externo junto
+        com o texto digitado.
+      </p>
+
+      <h2>6. Implementação</h2>
+      <p>
+        A implementação foi realizada em TypeScript e organizada em poucos arquivos. O bootstrap da aplicação está em
+        <code>src/index.ts</code>; a lógica conversacional está em <code>src/bot.ts</code>; a configuração central em
+        <code>src/config.ts</code>; o cliente HTTP do GE em <code>src/geClient.ts</code>; funções auxiliares em
+        <code>src/utils.ts</code>; e há um helper de teste em <code>src/loadtest.ts</code>.
+      </p>
+      <ul>
+        <li><code>src/index.ts</code>: inicializa Express, adapter, middlewares e rotas.</li>
+        <li><code>src/bot.ts</code>: define tratamento de mensagens, typing e boas-vindas.</li>
+        <li><code>src/config.ts</code>: valida variáveis de ambiente e aplica padrões plug and play.</li>
+        <li><code>src/geClient.ts</code>: envia o payload padrão ao GE, aplica autenticação e timeout.</li>
+        <li><code>src/utils.ts</code>: utilitários de typing.</li>
+        <li><code>src/loadtest.ts</code>: helper de chamada ao GE para testes ou automações.</li>
+      </ul>
+
+      <h2>7. Implantação</h2>
+      <p>
+        A seguir, uma descrição objetiva dos elementos implantáveis e de sua função na solução, com base no código
+        disponível no repositório.
+      </p>
+
+      <h3>7.1. Serviço de Aplicação</h3>
+      <p>
+        O serviço principal é um processo HTTP Node.js escutando na porta definida por <code>PORT</code>, com padrão
+        <code>8080</code>. A aplicação recebe requisições do Bot Framework e as processa em tempo real.
+      </p>
+      <ul>
+        <li>Rota de disponibilidade: <code>GET /</code>.</li>
+        <li>Rota principal do bot: <code>POST /api/messages</code>.</li>
+        <li>Parsing JSON com limite de <code>2mb</code>.</li>
+        <li>Logs de request e response com tempo de execução.</li>
+      </ul>
+
+      <h3>7.2. Microsoft Teams e Bot Framework</h3>
+      <p>
+        A autenticação é construída com <code>ConfigurationServiceClientCredentialFactory</code> e
+        <code>createBotFrameworkAuthenticationFromConfiguration</code>. O código aceita tanto variáveis em caixa alta
+        quanto aliases tradicionais como <code>MicrosoftAppId</code> e <code>MicrosoftAppPassword</code>.
+      </p>
+      <ul>
+        <li><code>MICROSOFT_APP_ID</code> ou <code>MicrosoftAppId</code>.</li>
+        <li><code>MICROSOFT_APP_PASSWORD</code> ou <code>MicrosoftAppPassword</code>.</li>
+        <li><code>MICROSOFT_APP_TENANT_ID</code> ou <code>MicrosoftAppTenantId</code>.</li>
+        <li><code>MICROSOFT_APP_TYPE</code> ou <code>MicrosoftAppType</code>, com padrão <code>SingleTenant</code>.</li>
+      </ul>
+
+      <h3>7.3. API do Agente Externo</h3>
+      <p>
+        O backend externo é um requisito obrigatório do projeto. A ausência de <code>GE_API_URL</code> impede a
+        construção do bot. A chamada é feita com <code>POST</code>, usando o payload abaixo.
+      </p>
+
+      <pre>{
+  "text": "mensagem do usuário",
+  "userId": "id-do-usuario-no-teams",
+  "sessionId": "id-da-conversa",
+  "channel": "msteams"
+}</pre>
+
+      <p>
+        A resposta funcional esperada contém o campo <code>answer</code>, <code>message</code> ou <code>text</code>, nessa ordem de prioridade.
+        Em respostas HTTP não exitosas, o corpo é lido para fins de diagnóstico e o erro é propagado para o tratamento da conversa.
+      </p>
+
+      <h3>7.4. Configuração por Variáveis de Ambiente</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Variável</th>
+            <th>Finalidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>GE_API_URL</code></td>
+            <td>Define a URL do GE responsável por responder ao usuário.</td>
+          </tr>
+          <tr>
+            <td><code>GE_AUTH_TOKEN</code></td>
+            <td>Token usado para autenticar a chamada ao GE.</td>
+          </tr>
+          <tr>
+            <td><code>GE_AUTH_HEADER</code></td>
+            <td>Header de autenticacao enviado ao GE; padrao <code>Authorization</code>.</td>
+          </tr>
+          <tr>
+            <td><code>GE_AUTH_SCHEME</code></td>
+            <td>Scheme de autenticacao; padrao <code>Bearer</code>.</td>
+          </tr>
+          <tr>
+            <td><code>GE_TIMEOUT_MS</code></td>
+            <td>Timeout da chamada ao GE; padrao <code>30000</code>.</td>
+          </tr>
+          <tr>
+            <td><code>BOT_DISPLAY_NAME</code></td>
+            <td>Nome exibido em mensagens didaticas do bot.</td>
+          </tr>
+          <tr>
+            <td><code>PORT</code></td>
+            <td>Define a porta do processo HTTP.</td>
+          </tr>
+          <tr>
+            <td><code>MICROSOFT_APP_ID</code> ou <code>MicrosoftAppId</code></td>
+            <td>Identificador do aplicativo registrado no ecossistema Microsoft.</td>
+          </tr>
+          <tr>
+            <td><code>MICROSOFT_APP_PASSWORD</code> ou <code>MicrosoftAppPassword</code></td>
+            <td>Segredo do aplicativo usado no Bot Framework.</td>
+          </tr>
+          <tr>
+            <td><code>MICROSOFT_APP_TENANT_ID</code> ou <code>MicrosoftAppTenantId</code></td>
+            <td>Tenant de autenticação quando operando em modo single-tenant.</td>
+          </tr>
+          <tr>
+            <td><code>MICROSOFT_APP_TYPE</code> ou <code>MicrosoftAppType</code></td>
+            <td>Tipo do aplicativo Microsoft; o padrão identificado no código é <code>SingleTenant</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>7.5. Operação e Logs</h3>
+      <p>
+        O serviço registra logs desde a inicialização até o encerramento das respostas HTTP. Os principais eventos
+        observados são:
+      </p>
+      <ul>
+        <li>Resumo mascarado das credenciais carregadas no startup.</li>
+        <li>Metadados de requisição HTTP, incluindo host, content-type e duração.</li>
+        <li>Metadados da activity do Teams, como tipo, canal, conversa e tamanho do texto.</li>
+        <li>Status, latência e erros da chamada à API do agente.</li>
+        <li>Mensagens de erro do adapter e do middleware global do Express.</li>
+      </ul>
+      <p>
+        Há também comportamento de experiência do usuário com envio recorrente de <code>typing</code> enquanto o backend
+        externo está processando a requisição, reduzindo a percepção de inatividade no canal Teams.
+      </p>
+
+      <h3>7.6. Riscos e Recomendações</h3>
+      <ul>
+        <li>Dependência crítica do GE externo: sem <code>GE_API_URL</code> válida, o bot não opera.</li>
+        <li>Health check simples: <code>GET /</code> não valida credenciais nem disponibilidade real do GE.</li>
+        <li>Ausência, neste código-fonte, de IaC e pipeline formal de deploy.</li>
+      </ul>
+      <p>Recomendações prioritárias:</p>
+      <ol>
+        <li>Criar endpoint de health check expandido com validação de dependências críticas.</li>
+        <li>Expandir testes automatizados para integração real do Bot Framework quando houver ambiente de homologação.</li>
+        <li>Versionar manifesto do Teams, pipeline de publicação e documentação operacional do ambiente produtivo.</li>
+        <li>Adicionar correlação de logs por conversa, usuário e request ao backend externo.</li>
+      </ol>
+
+      <div class="footer">
+        Documento HTML contínuo revisado para importação no Google Docs com índice gerado a partir da hierarquia de títulos.
+      </div>
+    </main>
+  </article>
+</body>
+</html>
